@@ -80,9 +80,9 @@ header img:hover{transform:rotate(-5deg) scale(1.05)}
 <!-- ONGLET CHRONO (accueil) -->
 <section id="t1" class="tab act">
   <div class="card">
-    <h2>📥 Données Mes Apps EPS</h2>
+    <h2>📥 Données MesAppsEPS Prof</h2>
     <div class="row">
-      <button class="btn b" id="imp">Importer les élèves de Mes Apps EPS</button>
+      <button class="btn b" id="imp">Importer les élèves de MesAppsEPS Prof</button>
     </div>
     <p class="muted" id="msg" style="margin:10px 0 0;font-weight:600"></p>
     <p class="muted">🔒 Les données restent sur cet appareil. Les résultats sont ajoutés à la fiche de chaque élève, dans des colonnes propres à ChronoMulti.</p>
@@ -143,7 +143,7 @@ header img:hover{transform:rotate(-5deg) scale(1.05)}
     <div class="wrap"><table><thead><tr><th>Date</th><th>Titre</th><th>Élève</th><th>Mode</th><th>Temps final</th></tr></thead><tbody id="rtb"></tbody></table></div>
     <div class="row" style="margin-top:14px;justify-content:space-between">
       <span class="muted" id="rcnt">0 enregistrement(s)</span>
-      <button class="btn o" id="exp">⬇ Exporter pour Mes Apps EPS (.csv)</button>
+      <button class="btn o" id="exp">⬇ Exporter pour MesAppsEPS Prof (.csv)</button>
     </div>
     <p class="muted" style="margin-top:10px" id="expInfo"></p>
   </div>
@@ -173,7 +173,7 @@ $$('nav button').forEach(b=>b.onclick=()=>{
   b.classList.add('act'); $('#'+b.dataset.t).classList.add('act');
 });
 
-/* ---------- Import Mes Apps EPS (via eps-core.js) ---------- */
+/* ---------- Import MesAppsEPS Prof (via eps-core.js) ---------- */
 async function importEPS(){
   const msg=$('#msg');
   if(!window.EPS){
@@ -185,12 +185,12 @@ async function importEPS(){
     students=(await EPS.all()).sort((a,b)=>(a.nom+a.prenom).localeCompare(b.nom+b.prenom,'fr'));
     if(!students.length){
       msg.style.color='#c0392b';
-      msg.textContent='⚠ Aucun élève trouvé. Ouvrez Mes Apps EPS sur ce même site et importez d\'abord la liste Pronote.';
+      msg.textContent='⚠ Aucun élève trouvé. Ouvrez MesAppsEPS Prof sur ce même site et importez d\'abord la liste Pronote.';
       renderStudents(); return;
     }
     renderStudents();
     msg.style.color='#1a8a3a';
-    msg.textContent=`✅ ${students.length} élève(s) importé(s) depuis Mes Apps EPS.`;
+    msg.textContent=`✅ ${students.length} élève(s) importé(s) depuis MesAppsEPS Prof.`;
   }catch(e){
     msg.style.color='#c0392b';
     msg.textContent='❌ Import impossible : '+(e.message||e);
