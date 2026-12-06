@@ -81,9 +81,7 @@ header img:hover{transform:rotate(-5deg) scale(1.05)}
 <section id="t1" class="tab act">
   <div class="card">
     <h2>📥 Données MesAppsEPS Prof</h2>
-    <div class="row">
-      <button class="btn b" id="imp">Importer les élèves de MesAppsEPS Prof</button>
-    </div>
+    <p class="muted" style="margin:0 0 6px">Pour récupérer ou actualiser la liste des élèves : bouton <b>👥 Import des élèves depuis MesAppsEPS</b> du bandeau, en haut de l'écran.</p>
     <p class="muted" id="msg" style="margin:10px 0 0;font-weight:600"></p>
     <p class="muted">🔒 Les données restent sur cet appareil. Les résultats sont ajoutés à la fiche de chaque élève, dans des colonnes propres à ChronoMulti.</p>
   </div>
@@ -185,7 +183,7 @@ async function importEPS(){
     students=(await EPS.all()).sort((a,b)=>(a.nom+a.prenom).localeCompare(b.nom+b.prenom,'fr'));
     if(!students.length){
       msg.style.color='#c0392b';
-      msg.textContent='⚠ Aucun élève trouvé. Ouvrez MesAppsEPS Prof sur ce même site et importez d\'abord la liste Pronote.';
+      msg.textContent='⚠ Aucun élève trouvé. Utilisez le bouton « 👥 Import des élèves depuis MesAppsEPS » du bandeau, en haut de l\'écran.';
       renderStudents(); return;
     }
     renderStudents();
@@ -380,7 +378,7 @@ async function exportCSV(){
 }
 
 /* ---------- Événements ---------- */
-$('#imp').onclick=importEPS;
+importEPS();
 $('#play').onclick=()=>running?pause():start();
 $('#split').onclick=addSplit;
 $('#stop').onclick=stop;
@@ -399,6 +397,7 @@ $('#exp').onclick=exportCSV;
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 <script src="nouveautes.js" defer></script>
+<script src="portail-barre.js" data-pdc="both" defer></script>
 <script src="footer.js" data-pdc="prof" defer></script>
 </body>
 </html>
